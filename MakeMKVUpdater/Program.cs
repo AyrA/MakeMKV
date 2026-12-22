@@ -52,16 +52,20 @@ try
             Console.Error.WriteLine("Key updated to {0}", K.Key);
         }
     }
+    else
+    {
+        Console.Error.WriteLine("No key update needed");
+    }
 }
 catch (HttpRequestException ex)
 {
+    Console.Error.WriteLine("API error. {0}", ex.Message);
     //Handle HTTP 429 specifically
     if (ex.StatusCode.HasValue && ex.StatusCode.Value == System.Net.HttpStatusCode.TooManyRequests)
     {
         Console.Error.WriteLine("API rate limit reached");
         Console.Error.WriteLine("You are trying to update an unexpired key too many times. Try again in 24 hours");
     }
-    Console.Error.WriteLine("API error. {0}", ex.Message);
     ret = ReturnCodes.ApiError;
 }
 catch (Exception ex)
