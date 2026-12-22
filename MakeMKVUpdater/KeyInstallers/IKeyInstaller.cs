@@ -19,6 +19,14 @@ public interface IKeyInstaller
     /// Gets the executable path of MakeMKV
     /// </summary>
     /// <returns>Executable path</returns>
+    /// <remarks>
+    /// The executable is searched in this order:
+    /// <list type="number">
+    /// <item>Current working directory</item>
+    /// <item>Directory containing this executable</item>
+    /// <item>Default installation location</item>
+    /// </list>
+    /// </remarks>
     string GetMakeMKVExecutablePath();
 
     /// <summary>
