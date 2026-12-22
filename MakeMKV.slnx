@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="MakeMKV/MakeMKV.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="MakeMKVUpdater/MakeMKVUpdater.csproj" />
 </Solution>
